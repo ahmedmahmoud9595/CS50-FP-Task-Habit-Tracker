@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task & Habit Tracker: {% block title %} {% endblock %}</title>
+    <!-- HTMX library for AJAX-like functionality -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.min.js"></script> -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+    />
+    <link href="/static/style.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body data-page="{{ page_name | lower }}">
+    {% if session.get("user_id") %}
+    <header>
+      <nav class="nav">
+        <input type="checkbox" id="check" />
+        <label for="check" class="checkbtn">
+          <i class="fas fa-bars"></i>
+        </label>
+
+        <label class="welcome"
+          >Welcome, <span class="username">{{ username }}</span></label
+        >
+
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/upcoming">Upcoming</a></li>
+          <li><a href="/tasks">Tasks</a></li>
+          <li><a href="/habits">Habits</a></li>
+
+          <li><a href="/logout" class="logout">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+    {% endif %}
+
+    <main>{% block main %} {% endblock %}</main>
+
+    <script src="../static/script.js"></script>
+    {% if session.get("user_id") %}
+    <script>
+      (async () => {
+        if (!sessionStorage.getItem("tz_set")) {
+          const tz_offset = -new Date().getTimezoneOffset();
+
+          await fetch("/set-tz", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ tz_offset }),
+          });
+
+          sessionStorage.setItem("tz_set", "1");
+        }
+      })();
+    </script>
+
+    {% endif %}
+  </body>
+</html>

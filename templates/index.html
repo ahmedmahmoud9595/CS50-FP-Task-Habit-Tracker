@@ -1,0 +1,231 @@
+{% extends "layout.html" %} {% set page_name = "Today" %} {% block title
+%}Today{% endblock %} {% block main %}
+
+<section id="today-section">
+  <h1>📋 Today</h1>
+
+  <div class="block tasks-block">
+    <h2>📌 Tasks</h2>
+    <ul id="tasksList">
+      {% if tasks_today %} {% for t in tasks_today %}
+      <li
+        class="taskRow"
+        data-id="{{ t.id }}"
+        data-series-id="{{ t.series_id or '' }}"
+      >
+        <input
+          type="checkbox"
+          class="completeCheckbox"
+          {%
+          if
+          t.is_completed
+          %}checked{%
+          endif
+          %}
+        />
+        <span class="title">{{ t.title | capitalize }}</span>
+        <!-- <span class="priority">({{ t.priority | capitalize }})</span> -->
+        <span class="notes">📝 {{ t.notes | capitalize or '' }}</span>
+        <button class="editBtn">✏️</button>
+        <button class="deleteBtn">🗑️</button>
+      </li>
+      {% endfor %} {% else %}
+      <li>No tasks for today 🎉</li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <!-- divider -->
+
+  <div class="block habits-block" style="margin-top: 1rem">
+    <h2>🔁 Habits</h2>
+    <ul id="habitsList">
+      {% if habits_today %} {% for h in habits_today %}
+      <li
+        class="taskRow"
+        data-id="{{ h.id }}"
+        data-series-id="{{ h.series_id or '' }}"
+      >
+        <input
+          type="checkbox"
+          class="completeCheckbox"
+          {%
+          if
+          h.is_completed
+          %}checked{%
+          endif
+          %}
+        />
+        <span class="title">{{ h.title | capitalize }}</span>
+        <!-- <span class="priority">({{ h.priority | capitalize }})</span> -->
+        <span class="notes">📝 {{ h.notes | capitalize or '' }}</span>
+        <span class="repeat">{{ h.repeat | capitalize }}</span>
+        <button class="editBtn">✏️</button>
+        <button class="deleteBtn">🗑️</button>
+      </li>
+      {% endfor %} {% else %}
+      <li>No habits for today</li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="block completed-block">
+    <h2>✅ Completed — Today</h2>
+    <ul id="completedToday">
+      {% if completed_today %} {% for c in completed_today %}
+      <li class="completedRow" data-id="{{ c.id }}">
+        <input type="checkbox" class="completeCheckbox" checked />
+        <span class="title">{{ c.title | capitalize }}</span>
+        <span class="meta"
+          >⌛ {{ c.completed_at.strftime("%H:%M") if c.completed_at else "" }}
+        </span>
+      </li>
+      {% endfor %} {% else %}
+      <li>No completed items yet</li>
+      {% endif %}
+    </ul>
+  </div>
+</section>
+
+<!-- ➕╋🆕✚+ -->
+<!-- ADD Task button -->
+<button class="addBtn">╋</button>
+
+<!-- Hidden ADD Task Form -->
+<div id="addModal" class="modal" style="display: none">
+  <div class="modalContent">
+    <span id="closeAddModal" style="float: right; cursor: pointer"
+      >&times;</span
+    >
+    <h3>Add Task</h3>
+    <form id="addForm">
+      <div class="formDiv">
+        <label>Title</label>
+        <input
+          id="addTitle"
+          type="text"
+          name="title"
+          maxlength="80"
+          placeholder="Task title (max 80 chars)"
+          required
+        />
+        <small id="addTitleCount">0 / 80</small>
+      </div>
+
+      <div class="formDiv">
+        <label>Priority</label>
+        <select name="priority">
+          <option value="low">🟢 Low</option>
+          <option value="medium" selected>🟡 Medium</option>
+          <option value="high">🔴 High</option>
+        </select>
+      </div>
+
+      <div class="formDiv">
+        <label>Date</label>
+        <input type="date" name="due_date" />
+      </div>
+
+      <div class="formDiv">
+        <label>Repeat</label>
+        <select name="repeat">
+          <option value="none">None</option>
+          <option value="daily">🔁 Daily</option>
+          <option value="weekly">🔁 Weekly</option>
+          <option value="monthly">🔁 Monthly</option>
+        </select>
+      </div>
+
+      <div class="formDiv formNotes">
+        <label>Notes</label>
+        <textarea
+          id="addNotes"
+          name="notes"
+          maxlength="2000"
+          placeholder="Notes (max 2000 chars)"
+        ></textarea>
+        <small id="addNotesCount">0 / 2000</small>
+      </div>
+
+      <div class="formDiv" id="formAddBtn">
+        <button id="addTaskBtn" type="submit">Add</button>
+      </div>
+
+      <div id="errorMessage" style="color: red"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Hidden EDIT Task Form -->
+<div id="editModal" class="modal" style="display: none">
+  <div class="modalContent">
+    <span id="closeEditModal" style="float: right; cursor: pointer"
+      >&times;</span
+    >
+
+    <h3>Edit Task</h3>
+    <form id="editForm">
+      <input id="taskId" type="hidden" />
+      <input id="editSeriesId" type="hidden" name="series_id" />
+
+      <div class="formDiv">
+        <label>Title</label>
+        <input
+          id="editTitle"
+          type="text"
+          maxlength="80"
+          placeholder="Task title (max 80 chars)"
+          required
+        />
+        <small id="editTitleCount">0 / 80</small>
+      </div>
+
+      <div class="formDiv">
+        <label>Priority</label>
+        <select id="editPriority">
+          <option value="low">🟢 Low</option>
+          <option value="medium">🟡 Medium</option>
+          <option value="high">🔴 High</option>
+        </select>
+      </div>
+
+      <div class="formDiv">
+        <label>Date</label>
+        <input id="editDueDate" type="date" />
+      </div>
+
+      <div class="formDiv">
+        <label>Repeat</label>
+        <select id="editRepeat">
+          <option value="none">None</option>
+          <option value="daily">🔁 Daily</option>
+          <option value="weekly">🔁 Weekly</option>
+          <option value="monthly">🔁 Monthly</option>
+        </select>
+      </div>
+
+      <div class="formDiv formNotes">
+        <label>Notes</label>
+        <textarea
+          id="editNotes"
+          maxlength="2000"
+          placeholder="Notes (max 2000 chars)"
+        ></textarea>
+        <small id="editNotesCount">0 / 2000</small>
+      </div>
+
+      <div class="formDiv" id="formSaveBtn">
+        <button id="saveTaskBtn" type="submit">Save</button>
+      </div>
+
+      <div id="errorEditMessage" style="color: red"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Container -->
+<div id="rowModalContainer"></div>
+
+{% endblock %}

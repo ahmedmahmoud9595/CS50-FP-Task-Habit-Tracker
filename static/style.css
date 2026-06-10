@@ -1,0 +1,783 @@
+body {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  background: #262626;
+  color: #fff;
+  /* color: #7ffff9; */
+}
+section {
+  margin: 0 3rem;
+}
+#habit-section {
+  margin: 0;
+}
+.log {
+  margin: 3rem;
+  padding: 3rem;
+  border: 1px solid #555;
+}
+.appTitle {
+  font-size: 3rem;
+  border-bottom: 1px solid #555;
+  padding-bottom: 1.5rem;
+  margin-bottom: 0;
+}
+.loginTitle,
+.registerTitle {
+  font-size: 2.5rem;
+}
+
+ul {
+  list-style: none;
+  text-decoration: none;
+  padding-left: 0;
+}
+
+.repeat {
+  color: #00ddff;
+}
+.notes {
+  color: #aaa;
+}
+
+#tasksList .taskRow,
+#habitsList .taskRow,
+#completedToday .completedRow {
+  display: grid;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#tasksList .taskRow {
+  grid-template-columns: 1fr 8.5fr 6.5fr 1fr 1fr;
+}
+
+#habitsList .taskRow {
+  grid-template-columns: 1fr 8fr 4fr 2fr 1fr 1fr;
+}
+
+#completedToday .completedRow {
+  grid-template-columns: 1fr 6fr 4fr;
+}
+
+#upcomingTasksList .taskRow,
+#upcomingHabitsList .taskRow {
+  display: grid;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#upcomingTasksList .taskRow {
+  grid-template-columns: 2fr 10fr 2fr;
+}
+#upcomingHabitsList .taskRow {
+  grid-template-columns: 2fr 8fr 2fr 2fr;
+}
+
+/* title input red border on error */
+.input-error {
+  border: 2px solid red;
+  outline: none;
+}
+
+/* modal overlay covers the whole viewport and dims background */
+.modal {
+  display: none; /* hidden by default; JS toggles to block */
+  position: fixed; /* fix to viewport */
+  inset: 0; /* shorthand for top:0; right:0; bottom:0; left:0; */
+  background: rgba(0, 0, 0, 0.3); /* semi-transparent dark background */
+  z-index: 1000; /* sit above page content */
+  align-items: center; /* center content vertically (with flex) */
+  justify-content: center; /* center content horizontally */
+  display: none;
+  display: flex; /* use flex so content is centered */
+  padding: 20px; /* small gap on small screens */
+}
+
+/* modal content box */
+.modalContent {
+  background: #304050;
+  border-radius: 8px;
+  max-width: 900px;
+  max-height: 300px;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  position: relative;
+}
+
+/* extra */
+/* static/styles.css */
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  padding: 1rem;
+}
+.nav {
+  background: #304050;
+  padding: 0.5rem;
+}
+.nav a,
+.nav a:is(:link, :visited) {
+  color: #fff;
+  text-decoration: none;
+  /* padding: 0.5rem; */
+  /* background: #333; */
+}
+.nav a:hover,
+.nav a:active {
+  color: #000;
+  background: #ccc;
+  transition: 0.5s;
+}
+a:is(:link, :visited, :hover, :active).active {
+  color: #000;
+  background: #fff;
+}
+
+.block {
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  background: #304050;
+  border-radius: 10px;
+}
+.divider {
+  border: none;
+  height: 1px;
+  background: #ddd;
+  margin: 0.5rem;
+}
+
+.completedRow {
+  opacity: 0.85;
+  color: #aaa;
+}
+
+/* priority background-color */
+.greenBorder {
+  /* border-left: 1px solid green;
+  border-right: 1px solid green;
+  border-top: 1px solid green;
+  border-bottom: 1px solid green;
+  border-radius: 50%; */
+  /* outline: 5px solid green; */
+  background: rgba(0, 128, 0, 0.3);
+  border-radius: 10px;
+}
+.yellowBorder {
+  /* border-left: 1px solid yellow;
+  border-right: 1px solid yellow;
+  border-top: 1px solid yellow;
+  border-bottom: 1px solid yellow;
+  border-radius: 50%; */
+  /* outline: 5px solid yellow; */
+  background: rgba(128, 128, 0, 0.3);
+  border-radius: 10px;
+}
+.redBorder {
+  /* border-left: 1px solid red;
+  border-right: 1px solid red;
+  border-top: 1px solid red;
+  border-bottom: 1px solid red;
+  border-radius: 50%; */
+  /* outline: 5px solid red; */
+  background: rgba(128, 0, 0, 0.3);
+  border-radius: 10px;
+}
+.greenBorder:hover {
+  background: rgba(0, 128, 0, 0.5);
+}
+.yellowBorder:hover {
+  background: rgba(255, 255, 0, 0.5);
+}
+.redBorder:hover {
+  background: rgba(255, 0, 0, 0.5);
+}
+
+/* element.style {
+  border-left: 4px solid #e63946;
+  border-left: 4px solid #ffb703;
+  border-left: 4px solid #2a9d8f;
+} */
+
+.greenBorder:hover,
+.yellowBorder:hover,
+.redBorder:hover {
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.4);
+  /* color: white; */
+  /* color: #7ffff9; */
+  /* color: black; */
+  /* background: rgba(0, 0, 60, 0.4); */
+}
+
+.addBtn {
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+  z-index: 9;
+  background: rgb(0 150 255);
+  border: 0 solid black;
+  border-radius: 50px;
+  box-shadow: 0px 0px 20px 1px rgb(0, 150, 255);
+  padding: 20px 26.5px;
+  font-size: 25px;
+  color: white;
+}
+
+.completedRow .title,
+.completedRow .meta {
+  text-decoration: line-through;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.taskRow .title,
+.taskRow .notes,
+.taskRow .repeat {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#addTaskBtn,
+#saveTaskBtn {
+  background: #eee;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.taskRow button,
+.toggle-btn {
+  background: #eee;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 50px;
+  cursor: pointer;
+}
+.delete-btn {
+  background: #eee;
+  border: none;
+  padding: 4px 6px;
+  border-radius: 50px;
+  cursor: pointer;
+}
+.taskRow button:hover,
+.toggle-btn:hover,
+.delete-btn:hover,
+#addTaskBtn:hover,
+#saveTaskBtn:hover {
+  background: #ddd;
+}
+
+.hidden {
+  display: none !important;
+}
+
+li {
+  margin: 4px 0;
+}
+
+/* Responsive Table Styling */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1rem;
+}
+
+.table-wrapper table {
+  min-width: 700px; /* ensures it scrolls instead of squishing */
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.block th,
+.block td {
+  text-align: center;
+  padding: 6px 6px;
+  /* white-space: nowrap; */
+}
+
+/* Sticky first column for habit names */
+.block th:first-child,
+.block td:first-child {
+  position: sticky;
+  left: 0;
+  background: #304050;
+  z-index: 1;
+  min-width: 8rem;
+  max-width: 12rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Optional: slightly darker background for sticky cells */
+.block th:first-child {
+  background: #304050;
+}
+
+table,
+th,
+td {
+  border: 1px solid white;
+  border-width: 1px 1px 1px 0;
+}
+
+/* --------------------------------------------------------------- */
+/* --- Modal Overlay (base + active) --- */
+.rowModal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 1000;
+}
+
+.rowModal.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* --- Modal Content --- */
+.rowModalContent {
+  background: #304050;
+  color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+
+  /* starting transform */
+  transform: translateY(15px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* --- Animate content in when active --- */
+.rowModal.active .rowModalContent {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* --- Close Button --- */
+.rowModalContent .closeBtn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #ccc;
+  transition: color 0.2s;
+}
+.rowModalContent .closeBtn:hover {
+  color: #fff;
+}
+
+/* --- Inner Elements --- */
+.rowModalContent .title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 1rem 0;
+  word-break: break-word;
+}
+.rowModalContent .notes {
+  font-size: 0.95rem;
+  color: #ccc;
+  margin-bottom: 1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: 8rem;
+}
+.rowModalContent .repeat {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.rowModalContent .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.rowModalContent .actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.rowModalContent .actions button:hover {
+  transform: scale(1.05);
+}
+button {
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+button:hover {
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------- */
+/* --- Nav Bar --- */
+header {
+  position: sticky;
+  top: 0;
+  line-height: 6rem;
+  z-index: 10;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+label.welcome {
+  font-size: 24px;
+  /* line-height: 4rem; */
+  /* padding: 0 60px; */
+  font-weight: bold;
+  display: inline-block;
+  width: 40%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+label.welcome span {
+  font-size: 20px;
+  font-weight: 500;
+}
+.nav ul {
+  float: right;
+  padding: 0;
+  margin: 0;
+}
+.nav ul li {
+  display: inline-block;
+  margin: 0.1rem;
+}
+.nav ul li a,
+a {
+  color: white;
+  font-size: 16px;
+  padding: 0.4rem;
+  border-radius: 5px;
+  text-transform: capitalize;
+  font-weight: 500;
+}
+/* Logout */
+.nav ul li:last-child a {
+  font-size: 12px;
+  text-transform: capitalize;
+  color: rgb(0 150 255);
+}
+.nav ul li:last-child a:hover,
+.nav ul li:last-child a:active {
+  text-decoration: underline;
+}
+.login,
+.register {
+  font-size: 16px;
+  text-decoration: none;
+  text-transform: capitalize;
+  color: rgb(0 150 255);
+}
+.login:hover,
+.login:active,
+.register:hover,
+.register:active {
+  text-decoration: underline;
+}
+.checkbtn {
+  font-size: 28px;
+  float: right;
+  /* line-height: 4rem; */
+  /* margin-right: 10px; */
+  cursor: pointer;
+  display: none;
+}
+#check {
+  display: none;
+}
+li span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#missedList li,
+#completedList li {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 55%;
+}
+
+#addForm {
+  margin: 0 5rem;
+}
+.formDiv {
+  display: grid;
+  grid-template-columns: 1fr 4fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+  justify-content: center;
+  height: 26px;
+}
+.formNotes {
+  height: 52px;
+}
+
+#formAddBtn,
+#formSaveBtn {
+  grid-template-columns: none;
+  margin-bottom: 0;
+}
+
+/* ===========================
+   Responsive Layout & Modal
+   =========================== */
+
+/* Phones and small devices */
+@media (max-width: 600px) {
+  body {
+    font-size: 0.9rem;
+  }
+
+  section {
+    margin: 0;
+  }
+
+  .block {
+    padding: 0.5rem;
+  }
+
+  .addBtn {
+    bottom: 25px;
+    right: 25px;
+    box-shadow: 0px 0px 10px 1px rgb(0, 150, 255);
+    padding: 15px 20px;
+    font-size: 18px;
+  }
+  /* --- Task rows --- */
+  #tasksList .taskRow {
+    grid-template-columns: 1fr 7fr 1fr 1fr;
+  }
+  #habitsList .taskRow {
+    grid-template-columns: 1fr 4.7fr 2fr 1fr 1fr;
+  }
+  #tasksList .taskRow,
+  #habitsList .taskRow,
+  #completedToday .completedRow {
+    padding: 6px;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  #upcomingTasksList .taskRow {
+    grid-template-columns: 2fr 8fr 1fr;
+  }
+  #upcomingHabitsList .taskRow {
+    grid-template-columns: 2fr 5.5fr 2.5fr 1fr;
+  }
+  #upcomingTasksList .taskRow,
+  #upcomingHabitsList .taskRow {
+    padding: 6px;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .taskRow .title {
+    flex: 1 1 45%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .taskRow .notes {
+    display: none;
+    flex: 1 1 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* .taskRow .repeat {
+    display: none;
+  } */
+
+  #addTaskBtn,
+  #saveTaskBtn {
+    font-size: 0.85rem;
+    padding: 12px 24px;
+  }
+
+  .toggle-btn,
+  .taskRow button {
+    font-size: 0.85rem;
+    padding: 6px 8px;
+  }
+
+  .delete-btn {
+    font-size: 0.85rem;
+    padding: 2px 4px;
+  }
+
+  .modal {
+    padding: 8px;
+  }
+
+  .modalContent {
+    padding: 8px;
+  }
+
+  /* --- Modal adjustments --- */
+  .rowModalContent {
+    width: 95%;
+    max-width: none;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 1rem;
+  }
+
+  .rowModalContent .title {
+    font-size: 1.1rem;
+  }
+
+  .rowModalContent .notes {
+    font-size: 0.9rem;
+  }
+
+  .rowModalContent .actions button {
+    font-size: 0.85rem;
+    padding: 6px 8px;
+  }
+
+  /* Smaller screen adjustments */
+  .block th,
+  .block td {
+    padding: 2px 2px;
+    font-size: 0.9rem;
+  }
+
+  .block th:first-child,
+  .block td:first-child {
+    min-width: 4rem;
+    max-width: 6rem;
+  }
+
+  .table-wrapper {
+    margin-bottom: 1.5rem;
+  }
+
+  header {
+    line-height: 3rem;
+  }
+  .nav {
+    flex-direction: row-reverse;
+  }
+  label.welcome {
+    font-size: 20px;
+    /* padding-left: 10px; */
+    width: 80%;
+  }
+  label.welcome span {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .checkbtn {
+    display: block;
+  }
+  .nav ul {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #304050;
+    top: 4rem;
+    left: -100%;
+    text-align: center;
+    transition: all 0.5s;
+    z-index: 3;
+  }
+  #check:checked ~ ul {
+    left: 0;
+  }
+  .nav ul li {
+    display: block;
+    margin: 2rem;
+  }
+  .nav ul li a {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+  #missedList li,
+  #completedList li {
+    width: 75%;
+  }
+
+  #addForm {
+    margin: 0 0.18rem;
+  }
+  .formDiv {
+    display: grid;
+    grid-template-columns: 1fr 4fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+    justify-content: center;
+    height: 26px;
+  }
+  .formNotes {
+    height: 52px;
+  }
+
+  #formAddBtn,
+  #formSaveBtn {
+    grid-template-columns: none;
+    margin-bottom: 0;
+  }
+
+  .appTitle {
+    font-size: 2.5rem;
+  }
+  .loginTitle,
+  .registerTitle {
+    font-size: 2rem;
+  }
+
+  .regBlock {
+    display: block;
+  }
+
+  .logDiv {
+    margin-bottom: -10px;
+  }
+  .log {
+    margin: 1rem;
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,69 @@
+{% extends "layout.html" %} {% set page_name = "Upcoming" %} {% block title
+%}Upcoming{% endblock %} {% block main %}
+
+<section>
+  <h1>📅 Upcoming</h1>
+
+  <div class="block">
+    <h2>📌 Tasks</h2>
+    <ul id="upcomingTasksList">
+      {% if upcoming_tasks %} {% for t in upcoming_tasks[:5] %}
+      <li
+        class="taskRow {{ 'redBorder' if t.priority == 'high' else 'yellowBorder' if t.priority == 'medium' else 'greenBorder' if t.priority == 'low' else '' }}"
+        data-id="{{ t.id }}"
+      >
+        <span>{{ t.due_date_local.strftime("%b %d") }}</span>
+        <span>{{ t.title | capitalize }}</span>
+        <button class="deleteBtn">🗑️</button>
+      </li>
+      {% endfor %} {% for t in upcoming_tasks[5:] %}
+      <li
+        class="hidden extra-upcoming-tasks taskRow {{ 'redBorder' if t.priority == 'high' else 'yellowBorder' if t.priority == 'medium' else 'greenBorder' if t.priority == 'low' else '' }}"
+        data-id="{{ t.id }}"
+      >
+        <span>{{ t.due_date_local.strftime("%b %d") }}</span>
+        <span>{{ t.title | capitalize }}</span>
+        <button class="deleteBtn">🗑️</button>
+      </li>
+      {% endfor %} {% else %}
+      <li>No upcoming tasks</li>
+      {% endif %}
+    </ul>
+    {% if upcoming_tasks|length > 5 %}
+    <button class="toggle-btn" data-target="upcoming-tasks">Show more</button>
+    {% endif %}
+  </div>
+
+  <div class="block" style="margin-top: 1rem">
+    <h2>🔁 Habits</h2>
+    <ul id="upcomingHabitsList">
+      {% if upcoming_habits %} {% for h in upcoming_habits[:5] %}
+      <li
+        class="taskRow {{ 'redBorder' if h.priority == 'high' else 'yellowBorder' if h.priority == 'medium' else 'greenBorder' if h.priority == 'low' else '' }}"
+        data-id="{{ h.id }}"
+      >
+        <span>{{ h.due_date_local.strftime("%b %d") }}</span>
+        <span>{{ h.title | capitalize }}</span>
+        <span class="repeat">{{ h.repeat | capitalize }}</span>
+        <button class="deleteBtn">🗑️</button>
+      </li>
+      {% endfor %} {% for h in upcoming_habits[5:] %}
+      <li
+        class="hidden extra-upcoming-habits taskRow {{ 'redBorder' if h.priority == 'high' else 'yellowBorder' if h.priority == 'medium' else 'greenBorder' if h.priority == 'low' else '' }}"
+        data-id="{{ h.id }}"
+      >
+        <span>{{ h.due_date_local.strftime("%b %d") }}</span>
+        <span>{{ h.title | capitalize }}</span>
+        <span class="repeat">{{ h.repeat | capitalize }}</span>
+        <button class="deleteBtn">🗑️</button>
+      </li>
+      {% endfor %} {% else %}
+      <li>No upcoming habits</li>
+      {% endif %}
+    </ul>
+    {% if upcoming_habits|length > 5 %}
+    <button class="toggle-btn" data-target="upcoming-habits">Show more</button>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

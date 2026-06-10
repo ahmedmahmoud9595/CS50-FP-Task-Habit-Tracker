@@ -1,0 +1,72 @@
+{% extends "layout.html" %} {% set page_name = "Register" %} {% block title
+%}Register{% endblock %} {% block main %}
+
+<section class="log">
+  <h1 class="appTitle">Task & Habit Tracker</h1>
+  <h2 class="registerTitle">Register</h2>
+  <form action="/register" method="post" id="registerForm">
+    <div class="logDiv">
+      <label>Username</label>
+      <br />
+      <input
+        id="regUsername"
+        class="regBlock"
+        name="username"
+        placeholder="Username"
+        type="text"
+        maxlength="30"
+        required
+      />
+      <small id="regUsernameCount" style="color: grey"
+        >Must be 6~30 characters</small
+      >
+    </div>
+
+    <br />
+
+    <div class="logDiv">
+      <label>Password</label>
+      <br />
+      <input
+        id="regPassword"
+        class="regBlock"
+        name="password"
+        placeholder="Password"
+        type="password"
+        minlength="8"
+        maxlength="64"
+        required
+      />
+      <small id="regPasswordCount" style="color: grey"
+        >Must be 8~64 characters</small
+      >
+    </div>
+
+    <br />
+
+    <div class="logDiv">
+      <label>Confirm Password</label>
+      <br />
+      <input
+        id="regConfirmation"
+        class="regBlock"
+        name="confirmation"
+        placeholder="Confirm Password"
+        type="password"
+        minlength="8"
+        maxlength="64"
+        required
+      />
+      <small id="regConfirmationCount" style="color: grey"
+        >Must match password</small
+      >
+    </div>
+
+    <br />
+
+    <button type="submit">Register</button>
+  </form>
+  <p style="display: inline-block">Already have an account?</p>
+  <a href="/login" class="login">Login</a>
+</section>
+{% endblock %}

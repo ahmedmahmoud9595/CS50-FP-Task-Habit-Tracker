@@ -1,0 +1,46 @@
+{% extends "layout.html" %} {% set page_name = "Login" %} {% block title
+%}Login{% endblock %} {% block main %}
+
+<section class="log">
+  <h1 class="appTitle">Task & Habit Tracker</h1>
+  <h2 class="loginTitle">Login</h2>
+  <form action="/login" method="post" id="loginForm">
+    <div class="logDiv">
+      <label>Username</label>
+      <br />
+      <input
+        id="logUsername"
+        name="username"
+        placeholder="Username"
+        type="text"
+        maxlength="30"
+        required
+      />
+      <!-- <small id="logUsernameCount" style="color: gray">0 / 30</small> -->
+    </div>
+
+    <br />
+
+    <div class="logDiv">
+      <label>Password</label>
+      <br />
+      <input
+        id="logPassword"
+        name="password"
+        placeholder="Password"
+        type="password"
+        minlength="8"
+        maxlength="64"
+        required
+      />
+      <!-- <small id="logPasswordCount" style="color: gray">8~64</small> -->
+    </div>
+
+    <br />
+
+    <button type="submit">Login</button>
+  </form>
+  <p style="display: inline-block">Don't have an account?</p>
+  <a href="/register" class="register">Register</a>
+</section>
+{% endblock %}

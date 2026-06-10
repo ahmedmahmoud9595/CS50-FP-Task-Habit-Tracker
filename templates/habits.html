@@ -1,0 +1,81 @@
+{% extends "layout.html" %} {% set page_name = "Habits" %} {% block title
+%}Habits{% endblock %} {% block main %}
+
+<section id="habit-section">
+  <h1>🔁 Habit Tracking</h1>
+
+  <!-- Active Habits -->
+  <h2>Active</h2>
+  <div class="table-wrapper">
+    <table class="block">
+      <thead>
+        <tr>
+          <th>Habit</th>
+          {% for d in days %}
+          <th>{{ d.strftime("%b %d") }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for hid, info in active_occurrences.items() %}
+        <tr>
+          <td>{{ info.habit.title | capitalize }}</td>
+          {% for cell in info.row %}
+          <td>
+            {% if cell.task %} {% if cell.task.is_completed %} ✅ {% else %} ❌
+            {% endif %} {% else %} - {% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Retired Habits (hidden by default) -->
+  {% if retired_occurrences %}
+  <div style="margin-top: 2rem">
+    <button id="toggleRetired" class="toggle-btn">Show Retired Habits</button>
+
+    <div id="retiredHabits" class="hidden">
+      <h2>Retired</h2>
+
+      <!-- Bulk delete button INSIDE hidden div -->
+      <button
+        id="deleteAllRetired"
+        class="delete-btn"
+        style="margin-bottom: 1rem"
+      >
+        🗑️ Delete Retired Habits
+      </button>
+
+      <div class="table-wrapper">
+        <table class="block">
+          <thead>
+            <tr>
+              <th>Habit</th>
+              {% for d in days %}
+              <th>{{ d.strftime("%b %d") }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for hid, info in retired_occurrences.items() %}
+            <tr>
+              <td>{{ info.habit.title | capitalize }}</td>
+              {% for cell in info.row %}
+              <td>
+                {% if cell.task %} {% if cell.task.is_completed %} ✅ {% else %}
+                ❌ {% endif %} {% else %} - {% endif %}
+              </td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

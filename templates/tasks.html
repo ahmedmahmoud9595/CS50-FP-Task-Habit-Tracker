@@ -1,0 +1,49 @@
+{% extends "layout.html" %} {% set page_name = "Tasks" %} {% block title
+%}Tasks{% endblock %} {% block main %}
+
+<section>
+  <h1>📌 Task Records</h1>
+
+  <div class="block">
+    <h2>❌ Missed</h2>
+    <ul id="missedList">
+      {% if missed_tasks %} {% for t in missed_tasks[:5] %}
+      <li>
+        {{ t.due_date_local.strftime("%b %d") }} - {{ t.title | capitalize }}
+      </li>
+      {% endfor %} {% for t in missed_tasks[5:] %}
+      <li class="hidden extra-missed">
+        {{ t.due_date_local.strftime("%b %d") }} - {{ t.title | capitalize }}
+      </li>
+      {% endfor %} {% else %}
+      <li>No missed tasks</li>
+      {% endif %}
+    </ul>
+    {% if missed_tasks|length > 5 %}
+    <button class="toggle-btn" data-target="missed">Show more</button>
+    {% endif %}
+  </div>
+
+  <div class="block" style="margin-top: 1rem">
+    <h2>✅ Completed</h2>
+    <ul id="completedList">
+      {% if completed_tasks %} {% for t in completed_tasks[:5] %}
+      <li>
+        {{ t.completed_at_local.strftime("%b %d") if t.completed_at else "" }} -
+        {{ t.title | capitalize }}
+      </li>
+      {% endfor %} {% for t in completed_tasks[5:] %}
+      <li class="hidden extra-completed">
+        {{ t.completed_at_local.strftime("%b %d") if t.completed_at else "" }} -
+        {{ t.title | capitalize }}
+      </li>
+      {% endfor %} {% else %}
+      <li>No completed tasks yet</li>
+      {% endif %}
+    </ul>
+    {% if completed_tasks|length > 5 %}
+    <button class="toggle-btn" data-target="completed">Show more</button>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
